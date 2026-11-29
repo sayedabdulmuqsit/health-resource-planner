@@ -72,4 +72,9 @@ el('ld').oninput({});ok('page: long-stay slider sizes the beds freed',el('dl2').
 ok('page: ward transfers are listed',el('res').innerHTML.includes('Move stock between wards'));
 ok('page: shorter-stay slider updates the estimate without redrawing the page',el('res').innerHTML===before&&el('wi').innerHTML.includes('beds'));
 el('a_occ').onchange({target:{value:'-1'}});ok('page: unmapped column gives a clear message',el('chk').innerHTML.includes('choose the date'));
+// real NHS beds demo
+el('demor').onclick();
+ok('page: real NHS beds button loads 14 quarters, chart and forecast',el('chk').innerHTML.includes('rows read')&&el('res').innerHTML.includes('<svg')&&el('res').innerHTML.includes('Forecast reliability'));
+ok('page: real NHS beds still show the simulated stock table',el('res').innerHTML.includes('<table'));
+el('nhs').value='bar';el('demor').onclick();ok('page: Barts trust data also loads',el('res').innerHTML.includes('<svg'));
 process.exit(fail?1:0);

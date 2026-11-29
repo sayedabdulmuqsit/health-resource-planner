@@ -22,7 +22,7 @@ click({target:btn(0)});
 ok('clicking a country switches the panel',el('d').innerHTML!==before);
 click({target:{closest:()=>({dataset:{m:'0'}})}});
 ok('metric button redraws chart',el('d').innerHTML.includes('ICU occupancy'));
-ok('analysis tab has 17 figures (14 charts, 3 tables)',(el('an').innerHTML.match(/<svg/g)||[]).length+(el('an').innerHTML.match(/<table class="kv"/g)||[]).length===17);
+ok('analysis tab has 20 figures (16 charts, 4 tables)',(el('an').innerHTML.match(/<svg/g)||[]).length+(el('an').innerHTML.match(/<table class="kv"/g)||[]).length===20);
 ok('every analysis figure carries the synthetic-data footer',(el('an').innerHTML.match(/Synthetic data:/g)||[]).length===(el('an').innerHTML.match(/<div class="c"><h3/g)||[]).length);
 ok('findings tab shows 5 findings and a recommendation',(el('fi').innerHTML.match(/<h3 style/g)||[]).length===6&&el('fi').innerHTML.includes('Recommendation for the board'));
 ok('table has sortable headings and 32 rows',(el('tiles').innerHTML.match(/data-s=/g)||[]).length===4);click({target:{closest:()=>({dataset:{s:'E'}})}});ok('sorting by efficiency keeps 32 rows',(el('tiles').innerHTML.match(/data-i=/g)||[]).length===32);

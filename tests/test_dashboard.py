@@ -79,6 +79,10 @@ score=pd.DataFrame([[a[8],a[9]] for a in R],index=[cp.loc[a[0],'country_id'] for
 fac=[last.health_spend_per_capita_usd,wl.doctors_per_1000+wl.nurses_per_1000,wl.vacancy_rate_pct,wl.burnout_index,last.avg_length_of_stay_days,last.elective_wait_weeks]
 out=[last.elective_wait_weeks,last.avg_length_of_stay_days,score.shock,score.rec]
 t('driver table matches the CSVs',all(v is None or abs(np.corrcoef(x,o)[0,1]-v)<0.006 for x,row in zip(fac,A['drv']) for o,v in zip(out,row[1:])))
+ph=Pm.merge(D[['date_id','pandemic_phase']]).groupby(['country_name','pandemic_phase']).icu_occupancy_pct.mean().unstack()
+t('ICU before and during by country matches',len(A['icub'])==32 and all(abs(ph.loc[n,'Pre-Pandemic']-a)<0.06 and abs(ph.loc[n,'Acute Pandemic']-b)<0.06 for n,a,b,_ in A['icub']))
+rp=P.merge(D[['date_id','pandemic_phase']]).groupby('pandemic_phase').respiratory_illness_pct.mean()
+t('respiratory phase averages shown',all('%.1f%%'%v in A['cap']['resp'] for v in rp))
 # 4 the page itself, in Node
 try:
     res=subprocess.run(['node',os.path.join(os.path.dirname(os.path.abspath(__file__)),'test_ui.js'),page],capture_output=True,text=True)
