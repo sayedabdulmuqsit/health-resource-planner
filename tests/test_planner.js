@@ -1,5 +1,5 @@
 // Run:  node test_planner.js [planner.html]
-const fs=require('fs');const file=process.argv[2]||'planner.html';const js=fs.readFileSync(file,'utf8').split('<script>')[1].split('</script>')[0];
+const fs=require('fs');const file=process.argv[2]||__dirname+'/../docs/planner.html';const js=fs.readFileSync(file,'utf8').split('<script>')[1].split('</script>')[0];
 const mod={};new Function('module','document',js)(mod,undefined);const C=mod.exports;
 let fail=0;const ok=(n,c)=>{console.log((c?'PASS':'FAIL')+'  '+n);if(!c)fail++};const near=(a,b,t)=>Math.abs(a-b)<=t;
 // CSV and dates

@@ -1,5 +1,5 @@
 // Runs the dashboard script against a fake page and checks the slider, tiles and tabs.
-const fs=require('fs');const file=process.argv[2]||'index.html';
+const fs=require('fs');const file=process.argv[2]||__dirname+'/../docs/index.html';
 const html=fs.readFileSync(file,'utf8');const js=html.split('<script>')[1].split('</script>')[0];
 const els={};const el=id=>els[id]||(els[id]={innerHTML:'',textContent:'',className:'',focus(){},setAttribute(){},scrollIntoView(){}});
 let click;const doc={getElementById:el,addEventListener:(t,f)=>{if(t==='click')click=f},querySelectorAll:()=>[]};

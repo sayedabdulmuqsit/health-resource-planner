@@ -2,8 +2,8 @@
 Needs: pip install pandas numpy   and Node.js (for the page test)."""
 import sys,re,json,subprocess,os
 import pandas as pd,numpy as np
-folder=sys.argv[1] if len(sys.argv)>1 else '.'
-page=sys.argv[2] if len(sys.argv)>2 else os.path.join(folder,'index.html')
+folder=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data')
+page=sys.argv[2] if len(sys.argv)>2 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','docs','index.html')
 rd=lambda f:pd.read_csv(os.path.join(folder,f),encoding='utf-8-sig')
 C,D,S,P,W=rd('country.csv'),rd('date.csv'),rd('health_system.csv'),rd('fact_health_performance.csv'),rd('workforce.csv')
 html=open(page,encoding='utf-8').read()

@@ -9,7 +9,7 @@ class G(BaseHTTPRequestHandler):
     def log_message(self,*a):pass
 g=ThreadingHTTPServer(('127.0.0.1',0),G);threading.Thread(target=g.serve_forever,daemon=True).start()
 os.environ['GROQ_BASE_URL']='http://127.0.0.1:%d'%g.server_port;os.environ.pop('GROQ_API_KEY',None)
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import assistant_server as A
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/../backend');import assistant_server as A
 s=ThreadingHTTPServer(('127.0.0.1',0),A.H);threading.Thread(target=s.serve_forever,daemon=True).start();U='http://127.0.0.1:%d'%s.server_port
 fails=0
 def t(n,c):
