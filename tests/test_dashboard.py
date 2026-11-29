@@ -73,6 +73,12 @@ t('cancer high vs low income matches',A['ca']['lo']==[round(float(Pm[(Pm.income_
 t('burnout after 2022: UK vs other high income',A['bu']['uk'][4]-A['bu']['uk'][6]>0 and round(A['bu']['uk'][4]-A['bu']['uk'][6],1)==4.2 and round(A['bu']['hi'][4]-A['bu']['hi'][6],1)==8.8)
 t('per-country wait change list matches (32 countries)',len(A['wchg'])==32 and all(int(round(ch[n]))==v for n,v in A['wchg']))
 t('each Nordic/German country series has 28 quarters',all(len(v)==28 for v in A['wn'].values()) and len(A['wn'])==6)
+# 3c driver table, recomputed from the CSVs
+last=P[P.year>=2023].groupby('country_id').mean(numeric_only=True);wl=W[W.survey_year>=2023].groupby('country_id').mean(numeric_only=True)
+score=pd.DataFrame([[a[8],a[9]] for a in R],index=[cp.loc[a[0],'country_id'] for a in R],columns=['shock','rec']).reindex(last.index)
+fac=[last.health_spend_per_capita_usd,wl.doctors_per_1000+wl.nurses_per_1000,wl.vacancy_rate_pct,wl.burnout_index,last.avg_length_of_stay_days,last.elective_wait_weeks]
+out=[last.elective_wait_weeks,last.avg_length_of_stay_days,score.shock,score.rec]
+t('driver table matches the CSVs',all(v is None or abs(np.corrcoef(x,o)[0,1]-v)<0.006 for x,row in zip(fac,A['drv']) for o,v in zip(out,row[1:])))
 # 4 the page itself, in Node
 try:
     res=subprocess.run(['node',os.path.join(os.path.dirname(os.path.abspath(__file__)),'test_ui.js'),page],capture_output=True,text=True)
