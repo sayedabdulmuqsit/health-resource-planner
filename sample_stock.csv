@@ -1,0 +1,41 @@
+item,category,on_hand,daily_use,expiry_date,lead_time_days,unit_cost,site
+Saline 0.9% 1 L bag,Demo,7000,100,2026-12-28,5,0.8,Ward A
+Saline 0.9% 1 L bag,Demo,80,40,2027-06-16,5,0.8,Ward B
+Paracetamol 500 mg tablets,Demo,15506,141,2026-12-28,15,9.40,Ward A
+Amoxicillin 500 mg capsules,Demo,6609,148,2027-02-15,8,9.50,Ward A
+Heparin 5000 IU vial,Demo,2102,21,2027-02-16,17,18.06,Ward A
+Heparin 5000 IU vial,Demo,1164,31,2027-05-16,17,18.06,Ward B
+Insulin glargine pen,Demo,13567,131,2027-09-20,17,8.06,Ward A
+Surgical gloves M (pair),Demo,6749,185,2027-11-03,7,20.65,Ward A
+Surgical gloves L (pair),Demo,1093,14,2027-10-20,13,5.75,Ward A
+Surgical gloves L (pair),Demo,2655,92,2027-08-27,13,5.75,Ward B
+Face masks type IIR,Demo,292,20,2027-01-15,11,2.21,Ward A
+Syringe 10 ml,Demo,3980,94,2027-04-15,6,5.35,Ward A
+Syringe 5 ml,Demo,8132,100,2027-12-30,15,1.29,Ward A
+Syringe 5 ml,Demo,491,29,2027-08-27,15,1.29,Ward B
+IV cannula 20G,Demo,6680,106,2027-07-24,17,21.80,Ward A
+IV giving set,Demo,14845,193,2027-03-08,7,5.82,Ward A
+Wound dressing 10x10 cm,Demo,1867,71,2027-09-30,15,2.84,Ward A
+Wound dressing 10x10 cm,Demo,2159,97,2027-01-14,15,2.84,Ward B
+Gauze swabs pack,Demo,10943,123,2027-08-29,6,3.39,Ward A
+Blood collection tube,Demo,1747,21,2027-07-05,12,1.76,Ward A
+Alcohol hand rub 500 ml,Demo,2484,198,2027-06-12,19,19.71,Ward A
+Alcohol hand rub 500 ml,Demo,607,18,2027-05-28,19,19.71,Ward B
+Oxygen mask adult,Demo,13909,156,2027-06-18,3,0.20,Ward A
+Nebuliser kit,Demo,2579,35,2027-10-13,4,4.77,Ward A
+Morphine 10 mg ampoule,Demo,10939,172,2027-10-28,21,0.67,Ward A
+Morphine 10 mg ampoule,Demo,1547,101,2027-09-08,21,0.67,Ward B
+Ondansetron 4 mg ampoule,Demo,2138,49,2027-09-14,16,22.31,Ward A
+Ceftriaxone 1 g vial,Demo,2005,188,2027-05-28,7,2.21,Ward A
+Furosemide 40 mg tablets,Demo,2879,193,2027-10-06,12,3.82,Ward A
+Furosemide 40 mg tablets,Demo,2302,99,2027-02-04,12,3.82,Ward B
+Metformin 500 mg tablets,Demo,16590,154,2027-09-13,10,2.45,Ward A
+Adrenaline 1 mg ampoule,Demo,238,36,2027-05-24,8,7.88,Ward A
+Sodium chloride 10 ml ampoule,Demo,15818,141,2027-02-28,19,6.37,Ward A
+Sodium chloride 10 ml ampoule,Demo,772,81,2027-04-05,19,6.37,Ward B
+Urinary catheter 14Fr,Demo,1561,147,2028-01-18,21,15.19,Ward A
+Suture 3-0,Demo,5735,100,2027-03-08,12,1.17,Ward A
+Disposable gown,Demo,6295,98,2027-11-05,10,17.09,Ward A
+Disposable gown,Demo,336,15,2027-07-12,10,17.09,Ward B
+ECG electrodes,Demo,15666,188,2027-09-21,3,10.86,Ward A
+Glucose test strips,Demo,785,7,2026-12-29,19,6.17,Ward A
