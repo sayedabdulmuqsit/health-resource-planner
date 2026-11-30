@@ -4,7 +4,7 @@
 **Team Ouroboros** · Lead: Abdul Muqsit Sayed · Member: Marvellous Egemonye
 10Alytics Global Hackathon 2026 · Track 1 Health · SDG 12
 
-[**▶ Dashboard**](https://sayedabdulmuqsit.github.io/health-resource-planner/) · [**▶ Planner**](https://sayedabdulmuqsit.github.io/health-resource-planner/planner.html) · [Slides](submission/Final_Slides.pdf) · [Notebook](notebooks/analysis.ipynb) · [Impact](submission/IMPACT_ASSESSMENT.docx)
+[**▶ Dashboard**](https://health-resource-planner-docs.vercel.app/) · [**▶ Planner**](https://health-resource-planner-docs.vercel.app/planner.html) · [Slides](submission/Final_Slides.pdf) · [Notebook](notebooks/analysis.ipynb) · [Proposal](submission/PROPOSAL.docx) · [Impact](submission/IMPACT_ASSESSMENT.docx)
 
 </div>
 
@@ -47,9 +47,13 @@ python tests/test_assistant.py
 ```
 </details>
 
-<details><summary><b>🚀 Deploy (GitHub Pages)</b></summary>
+<details><summary><b>🚀 Deploy (Vercel)</b></summary>
 
-Settings → Pages → Deploy from branch → `main` → folder `/docs`. The assistant runs locally only.
+1. On vercel.com, import this GitHub repo and set **Root Directory** to `docs`.
+2. Add the environment variable `GROQ_API_KEY`, then click **Deploy**. Each push to `main` redeploys.
+3. The assistant runs through `docs/api/ask.js` (`/ask` is routed by `docs/vercel.json`), so the key stays on the server.
+
+Live: https://health-resource-planner-docs.vercel.app/planner.html
 </details>
 
 <details><summary><b>📐 Methods</b></summary>
