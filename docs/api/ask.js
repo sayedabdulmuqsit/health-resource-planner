@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
     });
     const out = await r.json();
     if (!r.ok) return res.status(502).json({ error: out.error?.message || "Groq request failed." });
-    res.status(200).json({ answer: out.choices[0].message.content });
+    res.status(200).json({ answer: out.choices[0].message.content.replace(/\*\*/g, "") });
   } catch (e) {
     res.status(502).json({ error: "Assistant request failed." });
   }
