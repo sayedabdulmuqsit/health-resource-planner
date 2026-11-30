@@ -8,7 +8,7 @@ if os.path.exists(ENV):  # optional: lines like GROQ_API_KEY=your-key
     for ln in open(ENV,encoding='utf-8'):
         if '=' in ln and not ln.strip().startswith('#'):
             k,v=ln.strip().split('=',1);os.environ.setdefault(k.strip(),v.strip().strip('"\''))
-BASE=os.environ.get('GROQ_BASE_URL','https://api.groq.com/openai/v1');MODEL=os.environ.get('GROQ_MODEL','llama-3.3-70b-versatile')
+BASE=os.environ.get('GROQ_BASE_URL','https://api.groq.com/openai/v1');MODEL=os.environ.get('GROQ_MODEL','openai/gpt-oss-120b')
 ALLOWED={'/planner.html','/index.html','/sample_beds.csv','/sample_stock.csv'}
 SYS=("You help hospital planners read a resource-planning summary. Use ONLY the numbers in the JSON provided. "
 "If the answer is not in the numbers, say so. Do not give clinical advice or invent figures. Be brief: at most 5 short sentences or bullets, plain language.")
@@ -30,7 +30,7 @@ class H(SimpleHTTPRequestHandler):
             q=str(d.get('question',''))[:500];ctx=json.dumps(d.get('context',{}))[:12000];key=os.environ.get('GROQ_API_KEY')
             if not q.strip():return self.reply(400,{'error':'Please type a question.'})
             if not key:return self.reply(500,{'error':'GROQ_API_KEY is not set on the server.'})
-            body=json.dumps({'model':MODEL,'temperature':0.2,'max_tokens':400,'messages':[{'role':'system','content':SYS},{'role':'user','content':'Planner numbers (JSON):\n'+ctx+'\n\nQuestion: '+q}]}).encode()
+            body=json.dumps({'model':MODEL,'temperature':0.2,'max_completion_tokens':1024,'reasoning_effort':'low','messages':[{'role':'system','content':SYS},{'role':'user','content':'Planner numbers (JSON):\n'+ctx+'\n\nQuestion: '+q}]}).encode()
             req=urllib.request.Request(BASE+'/chat/completions',body,{'Content-Type':'application/json','Authorization':'Bearer '+key})
             with urllib.request.urlopen(req,timeout=30) as r:out=json.load(r)
             self.reply(200,{'answer':out['choices'][0]['message']['content']})
